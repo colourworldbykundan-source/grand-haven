@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grand Haven | Ultra-Luxury Resort & Spa</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: { 400: '#D4AF37', 500: '#C5A059', 600: '#AA8232' },
+            navy: { 800: '#1A2A3A', 900: '#0A1118' }
+          },
+          fontFamily: {
+            serif: ['"Cinzel"', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Animations & Styles */
+    .page-section { display: none; animation: fadeIn 0.6s ease-in-out; }
+    .page-section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .video-overlay { background: linear-gradient(to bottom, rgba(10,17,24,0.3) 0%, rgba(10,17,24,0.9) 100%); }
+    .nav-link.active-nav { color: #D4AF37; border-bottom: 2px solid #D4AF37; }
+    
+    /* Hide scrollbar for clean look but keep functionality */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0A1118; }
+    ::-webkit-scrollbar-thumb { background: #C5A059; border-radius: 4px; }
+  </style>
+</head>
+<body class="bg-navy-900 text-gray-200 font-sans antialiased selection:bg-gold-500 selection:text-white">
+
+  <!-- NAVIGATION -->
+  <header class="fixed w-full top-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-gray-800 transition-all duration-300">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#" onclick="navigate('home')" class="text-2xl md:text-3xl font-serif font-bold text-white flex items-center gap-3 tracking-widest uppercase hover:text-gold-400 transition-colors">
+        <i class="fa-solid fa-crown text-gold-500"></i> Grand Haven
+      </a>
+      
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex space-x-8 text-sm uppercase tracking-widest font-medium text-gray-400">
+        <button onclick="navigate('home')" class="nav-link active-nav pb-1 hover:text-gold-500 transition-colors" id="nav-home">Home</button>
+        <button onclick="navigate('rooms')" class="nav-link pb-1 hover:text-gold-500 transition-colors" id="nav-rooms">Suites & Villas</button>
+        <button onclick="navigate('dining')" class="nav-link pb-1 hover:text-gold-500 transition-colors" id="nav-dining">Gastronomy</button>
+        <button onclick="navigate('gallery')" class="nav-link pb-1 hover:text-gold-500 transition-colors" id="nav-gallery">The Resort</button>
+      </nav>
+
+      <button class="px-6 py-3 bg-gold-500 hover:bg-gold-600 text-white text-xs font-bold uppercase tracking-widest transition-colors duration-300 rounded-sm">
+        Reserve
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- PAGE 1: HOME -->
+  <!-- ========================================== -->
+  <main id="home" class="page-section active pt-20">
+    <!-- Hero with Drone Video -->
+    <section class="relative h-[90vh] flex items-center justify-center overflow-hidden">
+      <video autoplay loop muted playsinline class="absolute z-0 w-auto min-w-full min-h-full max-w-none object-cover">
+        <!-- High-quality free drone resort video from Mixkit -->
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-a-beautiful-resort-and-beach-4357-large.mp4" type="video/mp4">
+      </video>
+      <div class="absolute inset-0 z-10 video-overlay"></div>
+
+      <div class="relative z-20 text-center px-6 mt-[-50px]">
+        <div class="flex justify-center gap-2 text-gold-400 mb-6 text-sm">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif font-bold text-white mb-6 drop-shadow-2xl tracking-widest uppercase">
+          Grand Haven
+        </h1>
+        <p class="text-gray-300 text-lg md:text-2xl max-w-3xl mx-auto mb-10 font-light tracking-widest uppercase">
+          Beyond Luxury. Beyond Expectations.
+        </p>
+        <button onclick="navigate('gallery')" class="border border-gold-500 text-gold-400 hover:bg-gold-500 hover:text-white px-8 py-3 uppercase tracking-widest text-sm transition-all duration-300">
+          <i class="fa-solid fa-play mr-2"></i> Watch Resort Tour
+        </button>
+      </div>
+
+      <!-- Advanced Booking Widget -->
+      <div class="absolute bottom-0 w-full z-30 bg-navy-900/90 backdrop-blur-md border-t border-gold-500/50 hidden md:block">
+        <div class="container mx-auto px-6 py-6 flex gap-6 items-end justify-between">
+          <div class="w-full">
+            <label class="block text-xs uppercase tracking-widest text-gold-400 mb-2">Arrival</label>
+            <input type="date" class="w-full bg-transparent border-b border-gray-600 text-white pb-2 focus:outline-none focus:border-gold-500">
+          </div>
+          <div class="w-full">
+            <label class="block text-xs uppercase tracking-widest text-gold-400 mb-2">Departure</label>
+            <input type="date" class="w-full bg-transparent border-b border-gray-600 text-white pb-2 focus:outline-none focus:border-gold-500">
+          </div>
+          <div class="w-full">
+            <label class="block text-xs uppercase tracking-widest text-gold-400 mb-2">Occupancy</label>
+            <select class="w-full bg-transparent border-b border-gray-600 text-white pb-2 focus:outline-none focus:border-gold-500 appearance-none">
+              <option class="bg-navy-900">2 Adults, 0 Children</option>
+              <option class="bg-navy-900">2 Adults, 1 Child</option>
+              <option class="bg-navy-900">2 Adults, 2 Children</option>
+            </select>
+          </div>
+          <button class="w-full px-8 py-4 bg-gold-500 hover:bg-gold-600 text-white font-bold uppercase tracking-widest text-sm transition-colors whitespace-nowrap rounded-sm">
+            Check Rates
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Welcome Section -->
+    <section class="py-24 bg-navy-900">
+      <div class="container mx-auto px-6 max-w-5xl text-center">
+        <h3 class="text-gold-500 text-sm uppercase tracking-[0.3em] mb-4">Welcome to Paradise</h3>
+        <h2 class="text-4xl md:text-5xl font-serif text-white mb-8">An Icon of Elegance</h2>
+        <p class="text-gray-400 text-lg leading-relaxed font-light">
+          Set against the backdrop of pristine coastlines, Grand Haven is a globally recognized sanctuary for the elite. 
+          Featuring architectural brilliance, private helipads, Michelin-star dining, and a subterranean thermal spa, 
+          every inch of this estate is designed to transcend traditional luxury.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================== -->
+  <!-- PAGE 2: ROOMS & VILLAS -->
+  <!-- ========================================== -->
+  <main id="rooms" class="page-section pt-28 pb-24 bg-navy-900">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16">
+        <h3 class="text-gold-500 text-sm uppercase tracking-[0.3em] mb-4">Accommodations</h3>
+        <h2 class="text-4xl md:text-5xl font-serif text-white">Suites & Private Villas</h2>
+        <div class="w-24 h-0.5 bg-gold-500 mx-auto mt-6"></div>
+      </div>
+
+      <!-- Room Grid - Expanded -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        
+        <!-- Room 1 -->
+        <div class="bg-[#0f1722] border border-gray-800 rounded overflow-hidden group">
+          <div class="h-72 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+            <div class="absolute top-4 right-4 bg-black/80 backdrop-blur text-gold-400 text-xs px-3 py-1 uppercase tracking-widest">$450 / Night</div>
+          </div>
+          <div class="p-8">
+            <h3 class="text-2xl font-serif text-white mb-2">Grand Deluxe Room</h3>
+            <p class="text-gray-400 text-sm mb-6">500 sq ft • King Bed • Partial Ocean View</p>
+            <p class="text-gray-500 text-sm leading-relaxed mb-6">Italian marble bathrooms, automated mood lighting, and a private balcony overlooking the lush resort gardens.</p>
+            <button class="text-gold-400 uppercase tracking-widest text-xs font-semibold hover:text-white transition">Book Room &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Room 2 -->
+        <div class="bg-[#0f1722] border border-gray-800 rounded overflow-hidden group">
+          <div class="h-72 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+            <div class="absolute top-4 right-4 bg-black/80 backdrop-blur text-gold-400 text-xs px-3 py-1 uppercase tracking-widest">$850 / Night</div>
+          </div>
+          <div class="p-8">
+            <h3 class="text-2xl font-serif text-white mb-2">Executive Ocean Suite</h3>
+            <p class="text-gray-400 text-sm mb-6">900 sq ft • King Bed • Full Ocean View</p>
+            <p class="text-gray-500 text-sm leading-relaxed mb-6">Features a separate living area, a deep soaking jacuzzi tub, and exclusive access to the VIP Executive Lounge.</p>
+            <button class="text-gold-400 uppercase tracking-widest text-xs font-semibold hover:text-white transition">Book Suite &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Room 3 -->
+        <div class="bg-[#0f1722] border border-gray-800 rounded overflow-hidden group">
+          <div class="h-72 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+            <div class="absolute top-4 right-4 bg-black/80 backdrop-blur text-gold-400 text-xs px-3 py-1 uppercase tracking-widest">$2,200 / Night</div>
+          </div>
+          <div class="p-8">
+            <h3 class="text-2xl font-serif text-white mb-2">The Presidential Suite</h3>
+            <p class="text-gray-400 text-sm mb-6">2,500 sq ft • 2 King Beds • Panoramic View</p>
+            <p class="text-gray-500 text-sm leading-relaxed mb-6">The pinnacle of luxury. Includes a grand piano, formal dining room for 8, dedicated 24/7 butler, and private elevator access.</p>
+            <button class="text-gold-400 uppercase tracking-widest text-xs font-semibold hover:text-white transition">Book Suite &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Room 4 -->
+        <div class="bg-[#0f1722] border border-gray-800 rounded overflow-hidden group border-gold-500/30">
+          <div class="h-72 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+            <div class="absolute top-4 right-4 bg-gold-500 text-black font-bold text-xs px-3 py-1 uppercase tracking-widest">$4,500 / Night</div>
+            <div class="absolute top-4 left-4 bg-black/80 text-white text-xs px-3 py-1 uppercase tracking-widest">Ultra Luxury</div>
+          </div>
+          <div class="p-8">
+            <h3 class="text-2xl font-serif text-gold-400 mb-2">Royal Overwater Villa</h3>
+            <p class="text-gray-400 text-sm mb-6">3,200 sq ft • Private Pool • Direct Ocean Access</p>
+            <p class="text-gray-500 text-sm leading-relaxed mb-6">A private floating sanctuary. Features glass-bottom floors, a private infinity edge pool, and a personal chef on call.</p>
+            <button class="text-gold-400 uppercase tracking-widest text-xs font-semibold hover:text-white transition">Inquire for Villa &rarr;</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================== -->
+  <!-- PAGE 3: DINING & GASTRONOMY -->
+  <!-- ========================================== -->
+  <main id="dining" class="page-section pt-28 pb-24 bg-navy-900">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16">
+        <h3 class="text-gold-500 text-sm uppercase tracking-[0.3em] mb-4">Culinary Excellence</h3>
+        <h2 class="text-4xl md:text-5xl font-serif text-white">World-Class Dining</h2>
+        <div class="w-24 h-0.5 bg-gold-500 mx-auto mt-6"></div>
+      </div>
+
+      <!-- Restaurant 1: Fine Dining -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-24">
+        <div>
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1000&auto=format&fit=crop" class="rounded-lg shadow-2xl">
+        </div>
+        <div>
+          <h3 class="text-3xl font-serif text-gold-400 mb-2">L'Aura Fusion</h3>
+          <p class="text-gray-400 text-sm uppercase tracking-widest mb-6">3 Michelin Stars • French-Asian Cuisine</p>
+          <p class="text-gray-400 mb-8 font-light">Helmed by Chef Julian Dubois, L'Aura offers an intimate, avant-garde tasting experience combining classic French techniques with bold Asian spices.</p>
+          
+          <h4 class="text-white font-serif text-xl border-b border-gray-800 pb-2 mb-4">Signature Dishes</h4>
+          <ul class="space-y-4">
+            <li class="flex justify-between items-baseline">
+              <div>
+                <h5 class="text-gray-200 font-medium">Hokkaido Scallop Crudo</h5>
+                <p class="text-xs text-gray-500">Yuzu ponzu, black truffle, caviar</p>
+              </div>
+              <span class="text-gold-400">$42</span>
+            </li>
+            <li class="flex justify-between items-baseline">
+              <div>
+                <h5 class="text-gray-200 font-medium">A5 Wagyu Beef Tenderloin</h5>
+                <p class="text-xs text-gray-500">Maitake mushroom, foie gras emulsion</p>
+              </div>
+              <span class="text-gold-400">$125</span>
+            </li>
+            <li class="flex justify-between items-baseline">
+              <div>
+                <h5 class="text-gray-200 font-medium">Matcha Mille-Feuille</h5>
+                <p class="text-xs text-gray-500">White chocolate ganache, raspberry dust</p>
+              </div>
+              <span class="text-gold-400">$28</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Restaurant 2: Oceanfront Grill -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-12 flex-col-reverse lg:flex-row-reverse">
+        <div>
+          <img src="https://images.unsplash.com/photo-1544025162-8315ea07b98d?q=80&w=1000&auto=format&fit=crop" class="rounded-lg shadow-2xl">
+        </div>
+        <div>
+          <h3 class="text-3xl font-serif text-gold-400 mb-2">The Ember Terrace</h3>
+          <p class="text-gray-400 text-sm uppercase tracking-widest mb-6">Open-Air • Wood-Fired Seafood & Steaks</p>
+          <p class="text-gray-400 mb-8 font-light">Enjoy casual yet refined dining right on the cliff's edge. Specializing in locally caught seafood grilled over open flames.</p>
+          
+          <h4 class="text-white font-serif text-xl border-b border-gray-800 pb-2 mb-4">Signature Dishes</h4>
+          <ul class="space-y-4">
+            <li class="flex justify-between items-baseline">
+              <div>
+                <h5 class="text-gray-200 font-medium">Char-Grilled Octopus</h5>
+                <p class="text-xs text-gray-500">Smoked paprika, roasted fingerling potatoes</p>
+              </div>
+              <span class="text-gold-400">$35</span>
+            </li>
+            <li class="flex justify-between items-baseline">
+              <div>
+                <h5 class="text-gray-200 font-medium">Whole Maine Lobster</h5>
+                <p class="text-xs text-gray-500">Garlic herb butter, charred lemon, asparagus</p>
+              </div>
+              <span class="text-gold-400">$85</span>
+            </li>
+            <li class="flex justify-between items-baseline">
+              <div>
+                <h5 class="text-gray-200 font-medium">Tomahawk Ribeye (For Two)</h5>
+                <p class="text-xs text-gray-500">32oz bone-in, chimichurri, truffle fries</p>
+              </div>
+              <span class="text-gold-400">$160</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================== -->
+  <!-- PAGE 4: GALLERY & THE RESORT -->
+  <!-- ========================================== -->
+  <main id="gallery" class="page-section pt-28 pb-24 bg-navy-900">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16">
+        <h3 class="text-gold-500 text-sm uppercase tracking-[0.3em] mb-4">Discover The Estate</h3>
+        <h2 class="text-4xl md:text-5xl font-serif text-white">Visual Tour</h2>
+        <div class="w-24 h-0.5 bg-gold-500 mx-auto mt-6"></div>
+      </div>
+
+      <!-- Embedded Drone/Resort Video -->
+      <div class="w-full max-w-5xl mx-auto mb-16 rounded-xl overflow-hidden shadow-2xl border border-gray-800 relative pt-[56.25%]">
+        <!-- Using an iframe placeholder for a YouTube Drone tour -->
+        <iframe 
+          class="absolute top-0 left-0 w-full h-full"
+          src="https://www.youtube.com/embed/5Krz-dyD-UQ?autoplay=0&mute=1&loop=1&controls=1" 
+          title="Grand Haven Drone Tour" 
+          frameborder="0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <!-- Photo Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-6xl mx-auto">
+        <img src="https://images.unsplash.com/photo-1542314831-c6a4d27430d3?q=80&w=600&auto=format&fit=crop" class="w-full h-48 object-cover rounded hover:opacity-80 transition cursor-pointer">
+        <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&w=600&auto=format&fit=crop" class="w-full h-48 object-cover rounded hover:opacity-80 transition cursor-pointer">
+        <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?q=80&w=600&auto=format&fit=crop" class="w-full h-48 object-cover rounded hover:opacity-80 transition cursor-pointer">
+        <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=600&auto=format&fit=crop" class="w-full h-48 object-cover rounded hover:opacity-80 transition cursor-pointer">
+        <img src="https://images.unsplash.com/photo-1560662105-57f8ad6fa5f1?q=80&w=600&auto=format&fit=crop" class="w-full h-48 object-cover rounded hover:opacity-80 transition cursor-pointer col-span-2 md:col-span-2">
+        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=600&auto=format&fit=crop" class="w-full h-48 object-cover rounded hover:opacity-80 transition cursor-pointer col-span-2 md:col-span-2">
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================== -->
+  <!-- UNIVERSAL FOOTER -->
+  <!-- ========================================== -->
+  <footer class="bg-[#05080c] text-gray-400 py-16 border-t border-gray-800">
+    <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
+      <div>
+        <h4 class="text-white text-2xl font-serif font-bold mb-6 flex items-center gap-2 uppercase">
+          <i class="fa-solid fa-crown text-gold-500"></i> Grand Haven
+        </h4>
+        <p class="text-sm leading-relaxed mb-6">The global standard for 5-star hospitality, luxury accommodations, and culinary excellence.</p>
+        <div class="flex gap-4 text-white">
+          <a href="#" class="hover:text-gold-500 transition"><i class="fa-brands fa-instagram text-xl"></i></a>
+          <a href="#" class="hover:text-gold-500 transition"><i class="fa-brands fa-youtube text-xl"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold uppercase tracking-widest mb-6 text-sm">Reservations</h4>
+        <ul class="space-y-4 text-sm">
+          <li><i class="fa-solid fa-phone text-gold-500 mr-2"></i> +1 (800) 123-4567</li>
+          <li><i class="fa-solid fa-envelope text-gold-500 mr-2"></i> vip@grandhaven.com</li>
+          <li><i class="fa-solid fa-helicopter text-gold-500 mr-2"></i> Helipad Coordinates: 34°N, 118°W</li>
+        </ul>
+      </div>
+      <div class="md:col-span-2">
+        <h4 class="text-white font-semibold uppercase tracking-widest mb-6 text-sm">Join the Elite</h4>
+        <p class="text-sm mb-4">Subscribe for private invitations to exclusive resort events and culinary pop-ups.</p>
+        <form class="flex border-b border-gray-600 pb-2">
+          <input type="email" placeholder="Your Email Address" class="w-full bg-transparent border-none text-white focus:outline-none">
+          <button type="button" class="text-gold-400 hover:text-white uppercase tracking-widest text-xs font-bold transition">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT FOR MULTI-PAGE BEHAVIOR -->
+  <!-- ========================================== -->
+  <script>
+    function navigate(pageId) {
+      // 1. Hide all main sections
+      const sections = document.querySelectorAll('.page-section');
+      sections.forEach(sec => sec.classList.remove('active'));
+
+      // 2. Show target section
+      document.getElementById(pageId).classList.add('active');
+
+      // 3. Update active state on Navigation links
+      const navLinks = document.querySelectorAll('.nav-link');
+      navLinks.forEach(link => link.classList.remove('active-nav'));
+      
+      // Update specific nav button to gold active state
+      const targetNav = document.getElementById('nav-' + pageId);
+      if(targetNav) targetNav.classList.add('active-nav');
+
+      // 4. Scroll to top automatically when changing pages
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
